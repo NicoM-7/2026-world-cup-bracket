@@ -1,0 +1,773 @@
+:root {
+  color: #172026;
+  background: #f5f7f4;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 1px solid #c8d0c3;
+  background: #ffffff;
+  color: #172026;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 38px;
+  padding: 0 12px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+button.active,
+button.picked {
+  background: #123c69;
+  border-color: #123c69;
+  color: white;
+}
+
+button.done {
+  background: #dcebd6;
+  border-color: #8eba83;
+}
+
+button.warning {
+  background: #fff0bd;
+  border-color: #d7aa30;
+  color: #3d3210;
+}
+
+.primary {
+  background: #c83f49;
+  border-color: #c83f49;
+  color: white;
+  font-weight: 700;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 1680px;
+  padding: 24px;
+}
+
+.appHeader,
+.sectionHeader {
+  align-items: center;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.appHeader h1,
+.sectionHeader h2,
+.printHeader h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  letter-spacing: 0;
+  line-height: 1;
+  margin: 0;
+}
+
+.sectionHeader h2 {
+  font-size: 1.6rem;
+}
+
+.eyebrow {
+  color: #60726d;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.headerControls {
+  align-items: flex-end;
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.modeToggle {
+  background: #e9eee5;
+  border: 1px solid #c8d0c3;
+  border-radius: 8px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+}
+
+.modeToggle button {
+  border-color: transparent;
+  min-height: 32px;
+}
+
+.workspace {
+  align-items: start;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 72px minmax(0, 1fr);
+}
+
+.rail {
+  display: grid;
+  gap: 8px;
+  position: sticky;
+  top: 18px;
+}
+
+.rail button {
+  aspect-ratio: 1;
+  font-weight: 800;
+  padding: 0;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #d9dfd5;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.panel.solo,
+.printSheet {
+  margin: 0 auto;
+  max-width: 1600px;
+}
+
+.matchList {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.scoreRow {
+  align-items: center;
+  background: #f9faf8;
+  border: 1px solid #e2e7df;
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(120px, 1fr) 72px 24px 72px minmax(120px, 1fr);
+  min-height: 58px;
+  padding: 10px;
+}
+
+.scoreRow > .teamLabel:first-child {
+  text-align: right;
+}
+
+.teamLabel {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.teamLabel.right {
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.teamLabel.center {
+  justify-content: center;
+  width: 100%;
+}
+
+.teamLabel img {
+  border: 1px solid #d5dcd1;
+  border-radius: 2px;
+  flex: 0 0 auto;
+  height: 16px;
+  object-fit: cover;
+  width: 24px;
+}
+
+.teamLabel span {
+  overflow-wrap: anywhere;
+}
+
+.printMatch .teamLabel span,
+.championBox .teamLabel span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+input {
+  border: 1px solid #bbc5b6;
+  border-radius: 8px;
+  min-height: 38px;
+  min-width: 0;
+  padding: 6px 10px;
+  width: 100%;
+}
+
+.scoreRow input {
+  text-align: center;
+}
+
+.standings {
+  border-collapse: collapse;
+  margin-top: 12px;
+  width: 100%;
+}
+
+.standings th,
+.standings td {
+  border-bottom: 1px solid #e2e7df;
+  padding: 10px 8px;
+  text-align: left;
+}
+
+.standings th:not(.teamColumn),
+.standings td:not(.teamColumn) {
+  text-align: center;
+  width: 54px;
+}
+
+.standings .teamColumn {
+  text-align: left;
+}
+
+.standings tr.qualified td {
+  background: #edf7ea;
+}
+
+.statusNote {
+  align-items: center;
+  background: #eef5f3;
+  border: 1px solid #b8cac4;
+  border-radius: 8px;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  margin: 14px 0;
+  padding: 14px;
+}
+
+.statusNote.warning {
+  background: #fff8e6;
+  border-color: #e0b44f;
+}
+
+.statusNote.warning p {
+  color: #665832;
+}
+
+.statusNote h3,
+.statusNote p {
+  margin: 0;
+}
+
+.statusNote h3 {
+  font-size: 1rem;
+}
+
+.statusNote p {
+  color: #4f625d;
+  margin-top: 4px;
+}
+
+.modalBackdrop {
+  align-items: center;
+  background: rgba(23, 32, 38, 0.52);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 20px;
+  position: fixed;
+  z-index: 20;
+}
+
+.submissionModal {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(23, 32, 38, 0.26);
+  max-height: calc(100vh - 40px);
+  max-width: 780px;
+  overflow: auto;
+  padding: 18px;
+  width: 100%;
+}
+
+.formGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.formGrid label,
+.finalScoreForm label {
+  color: #4f625d;
+  display: grid;
+  font-size: 0.82rem;
+  font-weight: 800;
+  gap: 5px;
+}
+
+.finalScoreForm {
+  align-items: end;
+  border-top: 1px solid #dfe5db;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(180px, 1fr) 120px 120px;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+
+.finalScoreForm h3 {
+  margin: 0;
+}
+
+.modalActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.submissionSheet {
+  border-bottom: 1px solid #cbd4c6;
+  display: grid;
+  gap: 8px 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+}
+
+.submissionSheet div {
+  border: 1px solid #dfe5db;
+  border-radius: 6px;
+  display: grid;
+  gap: 3px;
+  min-height: 48px;
+  padding: 7px;
+}
+
+.submissionSheet span {
+  color: #60726d;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.submissionSheet strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.standings tr.tieRow td {
+  background: #fff8e6;
+}
+
+.standings tr.tieRow.qualified td {
+  background: #edf1dd;
+}
+
+.tieColumn {
+  min-width: 126px;
+}
+
+.tieControls {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.tieControls button {
+  min-height: 30px;
+  padding: 0 8px;
+}
+
+.matchNo {
+  color: #60726d;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.printHeader {
+  align-items: end;
+  border-bottom: 3px solid #123c69;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+}
+
+.printHeader p {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.traditionalBracket {
+  align-items: stretch;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.48fr) minmax(190px, 0.44fr) minmax(0, 1.48fr);
+  overflow: hidden;
+}
+
+.bracketSide {
+  display: grid;
+  column-gap: 0;
+  row-gap: 0;
+  grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 30px minmax(0, 1fr) 30px minmax(0, 1fr);
+  grid-template-rows: 24px repeat(17, minmax(28px, 1fr));
+  min-height: 900px;
+  min-width: 0;
+}
+
+.bracketSide.right {
+  grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 30px minmax(0, 1fr) 30px minmax(0, 1fr);
+}
+
+.bracketSide h2,
+.finalStack h2 {
+  color: #49605a;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.bracketCell {
+  align-self: center;
+  display: flex;
+  min-width: 0;
+  position: relative;
+}
+
+.bracketSide.left .bracketCell {
+  justify-content: flex-start;
+}
+
+.bracketSide.right .bracketCell {
+  justify-content: flex-end;
+}
+
+.bracketConnector {
+  align-self: stretch;
+  min-height: 0;
+  position: relative;
+}
+
+.bracketConnector .joinLine,
+.bracketConnector .joinVertical {
+  display: block;
+  position: absolute;
+}
+
+.bracketConnector .joinLine {
+  border-top: 1px solid #8f9d88;
+  height: 0;
+  width: 50%;
+}
+
+.bracketConnector .joinLine.top {
+  top: var(--top-y);
+}
+
+.bracketConnector .joinLine.middle {
+  top: var(--middle-y);
+}
+
+.bracketConnector .joinLine.bottom {
+  top: var(--bottom-y);
+}
+
+.bracketConnector .joinVertical {
+  bottom: calc(100% - var(--bottom-y));
+  border-left: 1px solid #8f9d88;
+  top: var(--top-y);
+  width: 0;
+}
+
+.bracketConnector .joinVertical {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bracketSide.left .bracketConnector .joinLine.top,
+.bracketSide.left .bracketConnector .joinLine.bottom {
+  left: 0;
+}
+
+.bracketSide.left .bracketConnector .joinLine.middle {
+  right: 0;
+}
+
+.bracketSide.right .bracketConnector .joinLine.top,
+.bracketSide.right .bracketConnector .joinLine.bottom {
+  right: 0;
+}
+
+.bracketSide.right .bracketConnector .joinLine.middle {
+  left: 0;
+}
+
+.printMatch {
+  background: #ffffff;
+  border: 1px solid #cbd4c6;
+  border-radius: 6px;
+  display: grid;
+  gap: 4px;
+  grid-template-rows: 16px 24px 24px;
+  height: 80px;
+  min-height: 80px;
+  max-width: 100%;
+  padding: 6px;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.printMatch button {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #dfe5db;
+  border-radius: 0;
+  color: inherit;
+  justify-content: flex-start;
+  line-height: 1.05;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding-top: 3px;
+  text-align: left;
+}
+
+.printMatch button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.printMatch button.winnerLine {
+  background: #edf7ea;
+  font-weight: 800;
+}
+
+.finalStack {
+  align-self: center;
+  display: grid;
+  gap: 10px;
+}
+
+.championBox {
+  border: 2px solid #123c69;
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  text-align: center;
+}
+
+.championBox > span {
+  color: #60726d;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.championBox .teamLabel {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+@media (max-width: 760px) {
+  main {
+    padding: 14px;
+  }
+
+  .appHeader,
+  .sectionHeader,
+  .printHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .headerControls {
+    justify-items: stretch;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .rail {
+    grid-template-columns: repeat(12, minmax(36px, 1fr));
+    position: static;
+  }
+
+  .scoreRow {
+    grid-template-columns: 1fr 58px 18px 58px 1fr;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  .statusNote {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .formGrid,
+  .finalScoreForm {
+    grid-template-columns: 1fr;
+  }
+
+  .traditionalBracket {
+    grid-template-columns: minmax(720px, 1fr);
+    overflow-x: auto;
+  }
+
+  .bracketSide,
+  .bracketSide.right {
+    grid-template-columns: minmax(160px, 1fr) 30px minmax(160px, 1fr) 30px minmax(160px, 1fr) 30px minmax(160px, 1fr);
+  }
+
+  .bracketSide.right {
+    grid-template-columns: minmax(160px, 1fr) 30px minmax(160px, 1fr) 30px minmax(160px, 1fr) 30px minmax(160px, 1fr);
+  }
+}
+
+@media print {
+  @page {
+    margin: 0.35in;
+    size: landscape;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: white;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .noPrint,
+  .appHeader {
+    display: none !important;
+  }
+
+  .printSheet {
+    max-width: none;
+  }
+
+  .printHeader {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  .printHeader h1 {
+    font-size: 1.3rem;
+  }
+
+  .printHeader p {
+    font-size: 0.95rem;
+  }
+
+  .submissionSheet {
+    gap: 5px;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+
+  .submissionSheet div {
+    border-radius: 4px;
+    min-height: 32px;
+    padding: 4px;
+  }
+
+  .submissionSheet span {
+    font-size: 0.48rem;
+  }
+
+  .submissionSheet strong {
+    font-size: 0.62rem;
+  }
+
+  .traditionalBracket {
+    gap: 8px;
+    grid-template-columns: minmax(0, 1.42fr) minmax(120px, 0.42fr) minmax(0, 1.42fr);
+    overflow: hidden;
+  }
+
+  .bracketSide,
+  .bracketSide.right {
+    grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr) 10px minmax(0, 1fr) 10px minmax(0, 1fr);
+    grid-template-rows: 18px repeat(17, minmax(13px, 1fr));
+    min-height: 510px;
+  }
+
+  .bracketSide.right {
+    grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr) 10px minmax(0, 1fr) 10px minmax(0, 1fr);
+  }
+
+  .bracketConnector .joinLine {
+    border-top: 2px solid #4f5a4a;
+  }
+
+  .bracketConnector .joinVertical {
+    border-left: 2px solid #4f5a4a;
+    left: calc(50% - 1px);
+    transform: none;
+  }
+
+  .printMatch {
+    break-inside: avoid;
+    border-radius: 4px;
+    font-size: 0.62rem;
+    gap: 2px;
+    grid-template-rows: 10px 14px 14px;
+    height: 46px;
+    min-height: 46px;
+    padding: 3px;
+  }
+
+  .printMatch button {
+    min-height: 14px;
+    padding-top: 1px;
+  }
+
+  .teamLabel {
+    gap: 4px;
+  }
+
+  .teamLabel img {
+    height: 10px;
+    width: 15px;
+  }
+}
